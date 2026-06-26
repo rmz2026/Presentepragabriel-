@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presente de Luiz</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff4d6d,#ff758f,#ff8fa3,#ffc2d1);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.card{
+    width:90%;
+    max-width:550px;
+    padding:40px;
+    border-radius:30px;
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 20px 50px rgba(0,0,0,.2);
+    text-align:center;
+    color:#fff;
+    z-index:10;
+}
+
+h1{
+    font-size:38px;
+    margin-bottom:15px;
+}
+
+p{
+    margin-bottom:30px;
+    opacity:.9;
+}
+
+button{
+    border:none;
+    padding:18px 45px;
+    border-radius:50px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    background:#fff;
+    color:#ff4d6d;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#mensagem{
+    display:none;
+    animation:fade 1.5s;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.nome{
+    font-size:42px;
+    margin:20px 0;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        transform:scale(1.08);
+    }
+}
+
+.coracao{
+    position:absolute;
+    pointer-events:none;
+    animation:cair linear forwards;
+}
+
+@keyframes cair{
+    from{
+        transform:translateY(-100px) rotate(0deg);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div id="inicio">
+        <h1>🎁 Presente de Luiz</h1>
+        <p>Clique para abrir sua surpresa.</p>
+        <button onclick="abrir()">Abrir Presente</button>
+    </div>
+
+    <div id="mensagem">
+        <div class="nome">❤️ Oi Gabriel ❤️</div>
+
+        <p style="font-size:20px;line-height:35px;">
+            Este presente foi feito especialmente para você.<br>
+            Seu amigo <b>Luiz</b> quis deixar registrado o quanto
+            sua amizade é importante.<br><br>
+
+            Que nunca faltem momentos felizes,
+            risadas e boas lembranças.
+        </p>
+
+        <h2>Com carinho, Luiz 💌</h2>
+    </div>
+</div>
+
+<!-- Coloque aqui a música Atlantis.mp3 renomeada para musica.mp3 -->
+<audio id="musica">
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function abrir(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("mensagem").style.display="block";
+
+    document.getElementById("musica").play();
+
+    for(let i=0;i<250;i++){
+        setTimeout(criarCoracao,i*40);
+    }
+}
+
+function criarCoracao(){
+    const c=document.createElement("div");
+    c.className="coracao";
+    c.innerHTML=["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+
+    c.style.left=Math.random()*window.innerWidth+"px";
+    c.style.fontSize=(20+Math.random()*40)+"px";
+    c.style.animationDuration=(3+Math.random()*5)+"s";
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>{
+        c.remove();
+    },8000);
+}
+</script>
+
+</body>
+</html>
